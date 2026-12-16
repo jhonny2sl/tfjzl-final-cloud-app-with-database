@@ -143,6 +143,7 @@ def show_exam_result(request, course_id, submission_id):
     course = get_object_or_404(Course, pk=course_id)
     submission = Submission.objects.get(id=submission_id)
     choices = submission.choices.all()
+    choice_ids = [choice.id for choice in choices]
 
     total_score = 0
     questions = course.question_set.all()  # Assuming course has related questions
@@ -158,5 +159,6 @@ def show_exam_result(request, course_id, submission_id):
     context['course'] = course
     context['grade'] = total_score
     context['choices'] = choices
+    context['selected_ids'] = choice_ids
 
     return render(request, 'onlinecourse/exam_result_bootstrap.html', context)
